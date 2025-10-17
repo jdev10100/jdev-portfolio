@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Horizon Web – Demo Institucional</title>
+    <meta name="description" content="Demo do site institucional Horizon Web – profissional, moderno e performático.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+      /* Horizon specific enhancements */
+      .hz-hero{position:relative;padding:5.5rem 0 3.5rem;overflow:hidden}
+      .hz-hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;background:radial-gradient(1000px 500px at 80% -10%, rgba(110,168,254,.18), transparent 60%)}
+      .hz-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.25rem}
+      .hz-kpi{background:var(--card);border:1px solid var(--border);border-radius:.9rem;padding:1rem 1.1rem;text-align:center;box-shadow:var(--shadow)}
+      .hz-kpi .num{display:block;font-size:1.6rem;font-weight:800}
+      .hz-kpi .lbl{color:var(--muted)}
+      .hz-cta{display:flex;gap:.8rem;margin-top:1.25rem}
+      .hz-section{padding:3rem 0}
+      .hz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+      .hz-card{background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1rem 1.1rem;box-shadow:var(--shadow)}
+      .hz-badge{display:inline-block;background:rgba(110,168,254,.1);color:var(--primary);border:1px solid var(--border);padding:.25rem .5rem;border-radius:.5rem;font-size:.8rem;font-weight:600}
+      .hz-feature{display:flex;gap:.9rem}
+      .hz-feature-ico{width:40px;height:40px;border-radius:.6rem;display:grid;place-items:center;background:rgba(110,168,254,.12);border:1px solid var(--border)}
+      .hz-showcase{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+      .hz-snapshot{background:linear-gradient(135deg, #0b1020, #0f1530);border:1px solid var(--border);border-radius:1rem;min-height:260px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+      .hz-snapshot::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 8px)}
+      .hz-list{list-style: none; margin: 0; padding: 0; display:grid; gap:.6rem}
+      .hz-list li{display:flex;gap:.5rem;align-items:center;color:var(--muted)}
+      .hz-list li::before{content:"✓";color:#22c55e}
+      .hz-topbar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+      .hz-topbar a{text-decoration:none;color:var(--primary)}
+      .hz-topbar a:hover{color:var(--primary-600)}
+      @media (max-width:980px){.hz-grid{grid-template-columns:1fr}.hz-kpis{grid-template-columns:1fr 1fr}.hz-showcase{grid-template-columns:1fr}}
+      @media (max-width:640px){.hz-kpis{grid-template-columns:1fr}}
+      /* Simple reveal animations */
+      [data-reveal]{opacity:0;transform:translateY(10px);transition:opacity .5s ease, transform .5s ease}
+      [data-reveal].is-visible{opacity:1;transform:none}
+    </style>
+  </head>
+  <body>
+    <header class="container hz-topbar">
+      <div class="title" style="font-weight:800">🌍 Horizon Web – Demo</div>
+      <nav>
+        <a href="./index.html">← Voltar</a>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="hz-hero">
+        <div class="container">
+          <p class="eyebrow">SITE INSTITUCIONAL MODERNO</p>
+          <h1>Posicione sua marca com performance, design e credibilidade</h1>
+          <p class="subtitle">Projeto institucional profissional, responsivo, com SEO sólido e integrações prontas para conversão.</p>
+          <div class="hz-cta">
+            <a class="btn primary" href="#contato">Solicitar proposta</a>
+            <a class="btn ghost" href="#recursos">Ver recursos</a>
+          </div>
+          <div class="hz-kpis">
+            <div class="hz-kpi" data-reveal>
+              <span class="num">+98</span>
+              <span class="lbl">PageSpeed (desktop)</span>
+            </div>
+            <div class="hz-kpi" data-reveal>
+              <span class="num">SEO 100</span>
+              <span class="lbl">Boas práticas e acessibilidade</span>
+            </div>
+            <div class="hz-kpi" data-reveal>
+              <span class="num">Sub-1s</span>
+              <span class="lbl">TTFB em hospedagens comuns</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hz-section" id="recursos">
+        <div class="container">
+          <h2 style="margin:0 0 1rem">Recursos profissionais</h2>
+          <div class="hz-grid">
+            <article class="hz-card hz-feature" data-reveal>
+              <div class="hz-feature-ico">⚡</div>
+              <div>
+                <div class="hz-badge">Performance</div>
+                <h3>Carregamento rápido</h3>
+                <p class="subtitle">Estratégias de pré-carregamento, otimização de imagens e bundling inteligente.</p>
+              </div>
+            </article>
+            <article class="hz-card hz-feature" data-reveal>
+              <div class="hz-feature-ico">🔍</div>
+              <div>
+                <div class="hz-badge">SEO</div>
+                <h3>SEO técnico e de conteúdo</h3>
+                <p class="subtitle">Metadados, estrutura semântica e schema markup para ranquear melhor.</p>
+              </div>
+            </article>
+            <article class="hz-card hz-feature" data-reveal>
+              <div class="hz-feature-ico">🔗</div>
+              <div>
+                <div class="hz-badge">Integrações</div>
+                <h3>APIs e automações</h3>
+                <p class="subtitle">Formulários com validação, envio assíncrono e integrações com CRM.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="hz-section" id="showcase">
+        <div class="container">
+          <h2 style="margin:0 0 1rem">Apresentação visual</h2>
+          <div class="hz-showcase">
+            <div class="hz-snapshot" data-reveal aria-label="Prévia do site"></div>
+            <aside class="hz-card" data-reveal>
+              <h3>Projetado para converter</h3>
+              <ul class="hz-list">
+                <li>Layout responsivo com microinterações sutis</li>
+                <li>Seções objetivas: hero, serviços, depoimentos, CTA</li>
+                <li>Formulário validado em tempo real</li>
+                <li>Estrutura pronta para multilingue</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="hz-section" id="contato">
+        <div class="container">
+          <h2 style="margin:0 0 1rem">Fale comigo</h2>
+          <div class="card" style="background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1rem 1.1rem;box-shadow:var(--shadow)">
+            <form id="hz-form" novalidate>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+                <label>
+                  <span>Nome</span>
+                  <input name="nome" required style="width:100%;padding:.65rem .75rem;border:1px solid var(--border);border-radius:.6rem;background:var(--bg-elev);color:var(--text)" />
+                </label>
+                <label>
+                  <span>E-mail</span>
+                  <input name="email" type="email" required style="width:100%;padding:.65rem .75rem;border:1px solid var(--border);border-radius:.6rem;background:var(--bg-elev);color:var(--text)" />
+                </label>
+              </div>
+              <label style="display:block;margin-top:.8rem">
+                <span>Mensagem</span>
+                <textarea name="mensagem" required rows="4" style="width:100%;padding:.65rem .75rem;border:1px solid var(--border);border-radius:.6rem;background:var(--bg-elev);color:var(--text)"></textarea>
+              </label>
+              <div style="display:flex;gap:.8rem;align-items:center;margin-top:.9rem">
+                <button class="btn primary" type="submit">Enviar</button>
+                <span id="hz-status" class="subtitle" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // reveal on scroll
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('is-visible'); });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+      // simple form validation + fake submit
+      const form = document.getElementById('hz-form');
+      const status = document.getElementById('hz-status');
+      form.addEventListener('submit', async (ev)=>{
+        ev.preventDefault();
+        status.textContent = '';
+        const fd = new FormData(form);
+        const nome = String(fd.get('nome')||'').trim();
+        const email = String(fd.get('email')||'').trim();
+        const msg = String(fd.get('mensagem')||'').trim();
+        const emailOk = /[^@\s]+@[^@\s]+\.[^@\s]+/.test(email);
+        if (!nome || !emailOk || !msg){
+          status.textContent = 'Por favor, preencha os campos corretamente.';
+          status.style.color = '#fca5a5';
+          return;
+        }
+        status.textContent = 'Enviando...';
+        status.style.color = '';
+        // simular envio
+        await new Promise(r=>setTimeout(r, 900));
+        status.textContent = 'Mensagem enviada com sucesso!';
+        status.style.color = '#a7f3d0';
+        form.reset();
+      });
+    </script>
+  </body>
+  </html>
+
+

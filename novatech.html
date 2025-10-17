@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NovaTech Solutions – Demo de Automação</title>
+    <meta name="description" content="Demo do sistema web de automação empresarial – NovaTech Solutions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+      .nv-topbar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+      .nv-topbar a{text-decoration:none;color:var(--primary)}
+      .nv-topbar a:hover{color:var(--primary-600)}
+      .nv-hero{position:relative;padding:5rem 0 3rem}
+      .nv-hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;background:radial-gradient(900px 450px at 80% -10%, rgba(110,168,254,.18), transparent 60%)}
+      .nv-badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+      .nv-badge{display:inline-block;background:rgba(110,168,254,.1);color:var(--primary);border:1px solid var(--border);padding:.25rem .5rem;border-radius:.5rem;font-size:.8rem;font-weight:600}
+      .nv-cta{display:flex;gap:.8rem;margin-top:1.1rem}
+      .nv-section{padding:3rem 0}
+      .nv-grid{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+      .nv-panel{background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1rem 1.1rem;box-shadow:var(--shadow)}
+      .nv-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+      .nv-metric{background:var(--bg-elev);border:1px solid var(--border);border-radius:.8rem;padding:.8rem;text-align:center}
+      .nv-metric .num{display:block;font-size:1.4rem;font-weight:800}
+      .nv-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+      .nv-list li{display:flex;gap:.5rem;align-items:center;color:var(--muted)}
+      .nv-list li::before{content:"✓";color:#22c55e}
+      .nv-tabs{display:flex;gap:.4rem;margin:.5rem 0}
+      .nv-tab{background:transparent;border:1px solid var(--border);color:var(--text);padding:.45rem .7rem;border-radius:.5rem;cursor:pointer}
+      .nv-tab[aria-selected="true"]{background:var(--primary);color:#fff;border-color:transparent}
+      .nv-table{width:100%;border-collapse:collapse}
+      .nv-table th,.nv-table td{border-bottom:1px solid var(--border);padding:.6rem .4rem;text-align:left}
+      .nv-table th{color:var(--muted);font-weight:600}
+      @media (max-width:980px){.nv-grid{grid-template-columns:1fr}.nv-metrics{grid-template-columns:1fr 1fr}}
+      @media (max-width:640px){.nv-metrics{grid-template-columns:1fr}}
+      [data-reveal]{opacity:0;transform:translateY(10px);transition:opacity .5s ease, transform .5s ease}
+      [data-reveal].is-visible{opacity:1;transform:none}
+    </style>
+  </head>
+  <body>
+    <header class="container nv-topbar">
+      <div class="title" style="font-weight:800">🧾 NovaTech Solutions – Demo</div>
+      <nav>
+        <a href="./index.html">← Voltar</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="nv-hero">
+        <div class="container">
+          <p class="eyebrow">AUTOMAÇÃO EMPRESARIAL</p>
+          <h1>Painel unificado de estoque, clientes e relatórios</h1>
+          <p class="subtitle">Sistema web responsivo que integra operações, acelera tarefas e fornece insights em tempo real.</p>
+          <div class="nv-badges">
+            <span class="nv-badge">React</span>
+            <span class="nv-badge">Node.js</span>
+            <span class="nv-badge">MySQL</span>
+            <span class="nv-badge">PHP</span>
+          </div>
+          <div class="nv-cta">
+            <a class="btn primary" href="#painel">Ver painel</a>
+            <a class="btn ghost" href="#beneficios">Benefícios</a>
+          </div>
+          <div class="nv-metrics">
+            <div class="nv-metric" data-reveal>
+              <span class="num">-60%</span>
+              <span class="subtitle">Tempo operacional</span>
+            </div>
+            <div class="nv-metric" data-reveal>
+              <span class="num">+99.9%</span>
+              <span class="subtitle">Disponibilidade</span>
+            </div>
+            <div class="nv-metric" data-reveal>
+              <span class="num">24/7</span>
+              <span class="subtitle">Relatórios automáticos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="nv-section" id="painel">
+        <div class="container nv-grid">
+          <div class="nv-panel" data-reveal>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem">
+              <div style="font-weight:700">Painel – Estoque</div>
+              <div class="nv-tabs" role="tablist" aria-label="Módulos">
+                <button class="nv-tab" role="tab" aria-selected="true" data-tab="estoque">Estoque</button>
+                <button class="nv-tab" role="tab" aria-selected="false" data-tab="clientes">Clientes</button>
+                <button class="nv-tab" role="tab" aria-selected="false" data-tab="relatorios">Relatórios</button>
+              </div>
+            </div>
+            <div id="nv-estoque" role="tabpanel">
+              <table class="nv-table" aria-label="Tabela de estoque">
+                <thead>
+                  <tr><th>SKU</th><th>Produto</th><th>Qtd</th><th>Min</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>NT-001</td><td>Controlador X</td><td>128</td><td>30</td><td>OK</td></tr>
+                  <tr><td>NT-014</td><td>Sensor Pro</td><td>22</td><td>25</td><td>Repor</td></tr>
+                  <tr><td>NT-022</td><td>Hub Industrial</td><td>8</td><td>10</td><td>Crítico</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="nv-clientes" role="tabpanel" hidden>
+              <table class="nv-table" aria-label="Tabela de clientes">
+                <thead>
+                  <tr><th>ID</th><th>Cliente</th><th>Plano</th><th>Atividade</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>5423</td><td>Alpha SA</td><td>Enterprise</td><td>Alto</td><td>Ativo</td></tr>
+                  <tr><td>5411</td><td>Beta Ltda</td><td>Business</td><td>Médio</td><td>Ativo</td></tr>
+                  <tr><td>5380</td><td>Gama Tech</td><td>Starter</td><td>Baixo</td><td>Trial</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="nv-relatorios" role="tabpanel" hidden>
+              <ul class="nv-list">
+                <li>Envio diário de relatórios de vendas e estoque</li>
+                <li>Dashboards de KPIs com filtros por período e unidade</li>
+                <li>Exportação para CSV/PDF e integrações com BI</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="nv-panel" data-reveal>
+            <h3>Benefícios-chave</h3>
+            <ul class="nv-list" id="beneficios">
+              <li>Automação de tarefas repetitivas</li>
+              <li>Centralização de dados com segurança</li>
+              <li>Escalável e modular</li>
+              <li>UX pensada para produtividade</li>
+            </ul>
+            <h3 style="margin-top:1rem">Contato</h3>
+            <form id="nv-form" novalidate>
+              <label style="display:block;margin-bottom:.5rem">
+                <span>E-mail</span>
+                <input name="email" type="email" required style="width:100%;padding:.65rem .75rem;border:1px solid var(--border);border-radius:.6rem;background:var(--bg-elev);color:var(--text)" />
+              </label>
+              <button class="btn primary" type="submit">Solicitar apresentação</button>
+              <div class="subtitle" id="nv-status" style="margin-top:.5rem" aria-live="polite"></div>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // reveal on scroll
+      const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('is-visible'); }); }, { threshold: 0.12 });
+      document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+      // Tabs
+      const tabs = document.querySelectorAll('.nv-tab');
+      const panels = {
+        estoque: document.getElementById('nv-estoque'),
+        clientes: document.getElementById('nv-clientes'),
+        relatorios: document.getElementById('nv-relatorios')
+      };
+      tabs.forEach(btn=>btn.addEventListener('click', ()=>{
+        tabs.forEach(b=>b.setAttribute('aria-selected','false'));
+        Object.values(panels).forEach(p=>p.hidden = true);
+        btn.setAttribute('aria-selected','true');
+        const id = btn.dataset.tab;
+        panels[id].hidden = false;
+      }));
+
+      // Form validation + fake submit
+      const form = document.getElementById('nv-form');
+      const status = document.getElementById('nv-status');
+      form.addEventListener('submit', async (ev)=>{
+        ev.preventDefault();
+        const email = new FormData(form).get('email');
+        const ok = /[^@\s]+@[^@\s]+\.[^@\s]+/.test(String(email||''));
+        if (!ok){ status.textContent = 'Informe um e-mail válido.'; status.style.color = '#fca5a5'; return; }
+        status.textContent = 'Enviando...'; status.style.color = '';
+        await new Promise(r=>setTimeout(r, 900));
+        status.textContent = 'Solicitação enviada! Retornarei em breve.'; status.style.color = '#a7f3d0';
+        form.reset();
+      });
+    </script>
+  </body>
+  </html>
+
+

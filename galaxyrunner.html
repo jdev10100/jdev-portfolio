@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galaxy Runner – Demo</title>
+    <meta name="description" content="Demo do jogo Galaxy Runner (canvas).">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+      .game-wrap{display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:2rem 0}
+      .game-ui{display:flex;gap:1rem;align-items:center;color:var(--muted)}
+      .game-card{background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1rem;box-shadow:var(--shadow)}
+      canvas{display:block;background:radial-gradient(600px 300px at 80% -20%, rgba(110,168,254,.12), transparent 60%) no-repeat, #050816;border:1px solid var(--border);border-radius:.75rem}
+      .controls{color:var(--muted);font-size:.95rem}
+      .topbar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+      .topbar a{text-decoration:none;color:var(--primary)}
+      .topbar a:hover{color:var(--primary-600)}
+      .title{font-size:1.25rem;font-weight:800}
+    </style>
+  </head>
+  <body>
+    <header class="container topbar">
+      <div class="title">🎮 Galaxy Runner – Demo</div>
+      <nav>
+        <a href="./index.html">← Voltar</a>
+      </nav>
+    </header>
+    <main class="container game-wrap">
+      <div class="game-ui">
+        <div>Pontuação: <strong id="score">0</strong></div>
+        <div>Recorde: <strong id="best">0</strong></div>
+        <button class="btn ghost" id="restart">Reiniciar</button>
+      </div>
+      <div class="game-card">
+        <canvas id="game" width="800" height="450" aria-label="Área do jogo"></canvas>
+      </div>
+      <div class="controls">Use W/S ou ↑/↓ para mover. Desvie de asteroides, colete estrelas.</div>
+    </main>
+    <script src="./galaxyrunner.js" defer></script>
+  </body>
+  </html>
+
+
